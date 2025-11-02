@@ -1,0 +1,7 @@
+FROM n8nio/n8n
+
+# Copy your exported workflow into the container
+COPY workflow.json /data/workflow.json
+
+# Auto-import workflow when the container starts
+CMD ["sh", "-c", "n8n import:workflow --input=/data/workflow.json && n8n start"]
